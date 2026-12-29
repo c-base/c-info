@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de" data-theme="c-base">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060606">
+  <title>c-info</title>
+  <link rel="icon" href="static/app/img/c-base-logo.png">
+  <!-- The c-base theme (Bootstrap 5) and its colour variants; the variants do nothing until chosen. -->
+  <link href="static/c-base-bootstrap/css/cyborg.min.css" rel="stylesheet">
+  <link href="static/c-base-bootstrap/css/bootstrap.custom.css" rel="stylesheet">
+  <link href="static/c-base-bootstrap/css/c-base-amber.css" rel="stylesheet">
+  <link href="static/c-base-bootstrap/css/c-base-lime.css" rel="stylesheet">
+  <!-- The screen itself, then one stylesheet per theme (see static/app/themes.js). -->
+  <link href="static/app/app.css" rel="stylesheet">
+  <link href="static/app/themes/c-base.css" rel="stylesheet">
+  <link href="static/app/themes/40c3.css" rel="stylesheet">
+  <script type="module" src="static/app/app.js"></script>
+</head>
+<body>
+  <div class="ci-screen">
+    <header class="ci-header">
+      <div class="ci-logo" aria-hidden="true"></div>
+      <h1 class="ci-title" id="ci-title">c-info</h1>
+      <div class="ci-subtitle" id="ci-subtitle"></div>
+      <div class="ci-clock">
+        <div class="ci-clock-date" id="ci-date"></div>
+        <div class="ci-clock-time" id="ci-time"></div>
+      </div>
+    </header>
+    <main class="ci-main" id="ci-main">
+      <noscript><p class="ci-message">Dieser Bildschirm braucht JavaScript.</p></noscript>
+    </main>
+    <footer class="ci-footer">
+      <div class="ci-status" id="ci-status"></div>
+      <div class="ci-pager" id="ci-pager"></div>
+      <div class="ci-countdown" id="ci-countdown"></div>
+    </footer>
+  </div>
+</body>
+</html>

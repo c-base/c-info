@@ -1,0 +1,136 @@
+/* c-info: the layout of the screen, on top of c-base-bootstrap (Bootstrap 5).
+
+   Everything a theme may want to change is a variable here; the themes in
+   themes/ redefine them. So write new rules with these variables, not with
+   fixed colours or fonts. The values below are the blue c-base theme. */
+:root {
+  --ci-accent: var(--cbase-accent, #33b5e5);   /* fills and frames in the accent colour */
+  --ci-accent-text: var(--ci-accent);          /* text in the accent colour */
+  --ci-on-accent: #000;                        /* text on an accent fill */
+  --ci-bright: #fff;                           /* titles */
+  --ci-text: #c8c8c8;
+  --ci-muted: #8c8c8c;
+  --ci-line: #333;                             /* thin dividers */
+  --ci-font-head: var(--cbase-font);
+  --ci-font-body: var(--cbase-font);
+  --ci-head-scale: 1;                          /* a narrow display font needs more size */
+  --ci-logo-ratio: 1;                          /* width / height of the logo; the picture itself is set by the theme */
+
+  /* The whole screen is sized in rem, and 1rem follows the screen: the same
+     layout on a monitor and on a 4K television. */
+  font-size: clamp(9px, min(1.1vw, 1.95vh), 96px);
+}
+@media (orientation: portrait) {
+  :root { font-size: clamp(9px, min(2.1vw, 1.15vh), 96px); }
+}
+
+html, body { height: 100%; }
+body {
+  --bs-body-font-size: 1rem;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--ci-font-body);
+  font-size: 1rem;
+  color: var(--ci-text);
+  cursor: default;
+}
+
+.ci-screen { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.1rem; padding: 1.3rem 1.8rem 0.9rem; }
+
+/* ---- header ---- */
+.ci-header { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
+.ci-logo { flex: none; height: 3rem; width: calc(3rem * var(--ci-logo-ratio)); background: center / contain no-repeat; }
+.ci-title { margin: 0; font-family: var(--ci-font-head); font-size: calc(2.3rem * var(--ci-head-scale)); line-height: 1; color: var(--ci-bright); white-space: nowrap; }
+.ci-subtitle { font-size: 1.2rem; color: var(--ci-accent-text); white-space: nowrap; }
+.ci-clock { margin-left: auto; display: flex; align-items: baseline; gap: 1.2rem; white-space: nowrap; }
+.ci-clock-date { font-size: 1.1rem; color: var(--ci-muted); }
+.ci-clock-time { font-family: var(--ci-font-head); font-size: calc(2.6rem * var(--ci-head-scale)); line-height: 1; color: var(--ci-bright); font-variant-numeric: tabular-nums; }
+
+/* ---- footer ---- */
+.ci-footer { position: relative; display: flex; align-items: center; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--ci-line); font-size: 0.8rem; color: var(--ci-muted); min-height: 1.9rem; }
+.ci-status-stale { color: var(--ci-accent-text); }
+.ci-status-stale::before { content: "\26A0\FE0E  "; }
+.ci-pager { margin-left: auto; display: flex; align-items: center; gap: 0.45rem; }
+.ci-dot { width: 0.55rem; height: 0.55rem; border: 1px solid var(--ci-accent); }
+.ci-dot-current { background: var(--ci-accent); }
+.ci-paused { margin-right: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ci-accent-text); }
+/* the line that fills while a page is shown */
+.ci-countdown { position: absolute; top: -1px; left: 0; height: 2px; width: 0; background: var(--ci-accent); }
+@keyframes ci-countdown { from { width: 0; } to { width: 100%; } }
+
+/* ---- the page ---- */
+.ci-main { min-height: 0; min-width: 0; }
+.ci-page { height: 100%; min-height: 0; }
+.ci-page-enter { animation: ci-enter 0.5s ease-out; }
+@keyframes ci-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ci-page-enter { animation: none; } }
+
+.ci-message { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; text-align: center; font-size: 1.6rem; color: var(--ci-muted); }
+.ci-message p { margin: 0; }
+.ci-message small { font-size: 0.9rem; }
+
+.ci-toast { position: fixed; left: 50%; bottom: 3.5rem; transform: translateX(-50%); padding: 0.5rem 1.2rem; background: var(--ci-accent); color: var(--ci-on-accent); font-size: 1.1rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.ci-toast-visible { opacity: 1; }
+
+/* ---- parts shared by the views ---- */
+.ci-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ci-muted); }
+.ci-event-time { color: var(--ci-accent-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ci-event-title { color: var(--ci-bright); font-weight: 700; line-height: 1.22; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.ci-event-speakers { color: var(--ci-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-event-meta { display: flex; align-items: center; gap: 0.9rem; min-width: 0; font-size: 0.8rem; color: var(--ci-muted); white-space: nowrap; }
+.ci-event-track { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ci-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; background: var(--ci-track, var(--ci-muted)); }
+.ci-event-lang { flex: none; text-transform: uppercase; }
+.ci-badge { display: inline-block; padding: 0.1rem 0.55rem; background: var(--ci-accent); color: var(--ci-on-accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ---- schedule, view "rooms": one column per room ---- */
+.ci-rooms { height: 100%; display: grid; grid-template-columns: repeat(var(--ci-cols, 5), minmax(0, 1fr)); gap: 1.1rem; }
+@media (orientation: portrait) {
+  .ci-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  /* the columns are short here: what runs now takes what it needs */
+  .ci-rooms .ci-now { flex: 0 0 auto; }
+  .ci-rooms .ci-now .ci-event-title { -webkit-line-clamp: 2; }
+  .ci-clock-date { display: none; }
+}
+.ci-room.card { min-height: 0; min-width: 0; border: 1px solid var(--ci-line); border-radius: 0; font-size: 1rem; }
+.ci-room-name { margin: 0; padding: 0.55rem 0.9rem; font-family: var(--ci-font-head); font-size: calc(1.45rem * var(--ci-head-scale)); line-height: 1.1; color: var(--ci-accent-text); border-bottom: 2px solid var(--ci-accent); border-radius: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-room-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem; }
+
+/* What runs now takes the same share of every column, so the columns line up. */
+.ci-now { flex: 0 0 50%; min-height: 0; display: flex; flex-direction: column; gap: 0.45rem; padding-left: 0.8rem; border-left: 0.3rem solid var(--ci-track, var(--ci-accent)); overflow: hidden; }
+.ci-now .ci-event-time { font-size: 1.05rem; }
+.ci-now > * { flex: none; }
+.ci-now .ci-event-title { font-size: 1.3rem; -webkit-line-clamp: 4; }
+.ci-now .ci-event-speakers { font-size: 0.9rem; }
+.ci-progress { margin-top: auto; display: flex; flex-direction: column; gap: 0.3rem; }
+.ci-progress .progress { height: 0.4rem; border-radius: 0; }
+.ci-progress .progress-bar { background-color: var(--ci-accent); transition: none; }
+.ci-remaining { font-size: 0.8rem; color: var(--ci-muted); }
+.ci-now-idle { border-left-color: var(--ci-line); justify-content: center; }
+.ci-idle-text { font-size: 1.15rem; color: var(--ci-muted); }
+
+.ci-next { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.ci-next .ci-event { flex: none; padding: 0.5rem 0 0.55rem; border-top: 1px solid var(--ci-line); min-width: 0; }
+.ci-next .ci-event:first-child { border-top: 0; padding-top: 0; }
+.ci-next .ci-event-time { font-size: 0.9rem; }
+.ci-next .ci-event-title { font-size: 0.98rem; font-weight: 400; -webkit-line-clamp: 2; }
+.ci-next .ci-event-speakers { font-size: 0.8rem; color: var(--ci-muted); }
+
+/* ---- schedule, view "upcoming": one list ---- */
+.ci-list { height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+.ci-row { flex: none; display: grid; grid-template-columns: 9.5rem 13rem minmax(0, 1fr) auto; align-items: center; column-gap: 1.4rem; padding: 0.6rem 0.9rem 0.6rem 0.8rem; border-bottom: 1px solid var(--ci-line); border-left: 0.3rem solid var(--ci-track, transparent); }
+.ci-list-one-room .ci-row { grid-template-columns: 9.5rem minmax(0, 1fr) auto; }
+.ci-row:last-child { border-bottom: 0; }
+.ci-row-time { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+.ci-row-time .ci-event-time { font-size: 1.4rem; }
+.ci-row-time small { font-size: 0.8rem; color: var(--ci-muted); white-space: nowrap; }
+.ci-row-room { font-size: 1.1rem; color: var(--ci-accent-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-row-main { min-width: 0; }
+.ci-row .ci-event-title { display: block; font-size: 1.25rem; white-space: nowrap; text-overflow: ellipsis; }
+.ci-row .ci-event-speakers { font-size: 0.9rem; }
+.ci-row .ci-event-meta { justify-content: flex-end; max-width: 19rem; }
+
+/* ---- text ---- */
+.ci-text { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; max-width: 60rem; margin: 0 auto; overflow: hidden; }
+.ci-text-heading { margin: 0; font-family: var(--ci-font-head); font-size: calc(3.2rem * var(--ci-head-scale)); color: var(--ci-accent-text); }
+.ci-text-body { margin: 0; font-size: 1.7rem; line-height: 1.4; color: var(--ci-bright); white-space: pre-line; }

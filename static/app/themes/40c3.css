@@ -1,0 +1,71 @@
+/* Themes "40c3" (dark) and "40c3-light": the design of the 40C3,
+   "MODEL_CITIZENS", after its styleguide V1.4 (see static/40c3/README.txt).
+
+   Key colours: 0 #75B54B (green), A #DFEED5 (light), B #031202 (dark).
+   Headings in Jersey 10, everything else in Hack; frames instead of fills,
+   no rounded corners. */
+@font-face { font-family: "Jersey 10"; font-weight: 400; font-display: swap; src: url("../../40c3/fonts/jersey-10-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Jersey 10"; font-weight: 400; font-display: swap; src: url("../../40c3/fonts/jersey-10-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Hack"; font-weight: 400; font-display: swap; src: url("../../40c3/fonts/Hack-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Hack"; font-weight: 700; font-display: swap; src: url("../../40c3/fonts/Hack-Bold.woff2") format("woff2"); }
+
+:root[data-theme^="40c3"] {
+  --c3-green: #75B54B;
+  --c3-light: #DFEED5;
+  --c3-dark: #031202;
+  --c3-sage: #7EAE83;
+  --c3-forest: #3B5831;
+
+  --ci-accent: var(--c3-green);
+  --ci-on-accent: var(--c3-dark);
+  --ci-bright: var(--c3-light);
+  --ci-text: var(--c3-light);
+  --ci-muted: var(--c3-sage);
+  --ci-line: var(--c3-forest);
+  --ci-font-head: "Jersey 10", "Hack", monospace;
+  --ci-font-body: "Hack", "DejaVu Sans Mono", monospace;
+  --ci-head-scale: 1.45;
+  --ci-logo-ratio: 1.94;
+
+  --cbase-font: var(--ci-font-body);
+  --bs-body-bg: var(--c3-dark);
+  --bs-body-color: var(--c3-light);
+}
+
+:root[data-theme="40c3-light"] {
+  --ci-accent-text: var(--c3-forest);
+  --ci-bright: var(--c3-dark);
+  --ci-text: var(--c3-dark);
+  --ci-muted: var(--c3-forest);
+  --ci-line: var(--c3-sage);
+  --bs-body-bg: var(--c3-light);
+  --bs-body-color: var(--c3-dark);
+}
+
+[data-theme^="40c3"] body { background-color: var(--bs-body-bg); }
+
+[data-theme^="40c3"] .ci-logo { height: 3.6rem; width: calc(3.6rem * var(--ci-logo-ratio)); background-image: url("../../40c3/logos/40C3_LogoText_A.svg"); }
+[data-theme="40c3-light"] .ci-logo { background-image: url("../../40c3/logos/40C3_LogoText_B.svg"); }
+[data-theme^="40c3"] .ci-title { color: var(--ci-accent); text-transform: uppercase; letter-spacing: 0.025em; }
+[data-theme="40c3-light"] .ci-title { color: var(--c3-forest); }
+[data-theme^="40c3"] .ci-clock-time { font-family: var(--ci-font-body); font-weight: 700; font-size: 2.4rem; }
+
+/* "Infobox 0" of the styleguide: a green frame, the heading in its own box */
+[data-theme^="40c3"] .ci-room.card { background: transparent; border: 0.14rem solid var(--ci-accent); box-shadow: none; color: inherit; }
+[data-theme^="40c3"] .ci-room-name { background: transparent; border-bottom: 0.14rem solid var(--ci-accent); padding: 0.3rem 0.9rem 0.4rem; }
+
+/* "Nice title 0": the label of what runs now, dark on green */
+[data-theme^="40c3"] .ci-now > .ci-label { align-self: flex-start; padding: 0 0.5rem; background: var(--ci-accent); color: var(--ci-on-accent); font-family: var(--ci-font-head); font-size: 1.25rem; letter-spacing: 0.06em; line-height: 1.25; }
+[data-theme^="40c3"] .ci-now-idle > .ci-label { background: transparent; color: var(--ci-muted); box-shadow: inset 0 0 0 0.1rem var(--ci-muted); }
+/* the title of a talk in Jersey 10, the speakers in Hack Bold, underlined */
+[data-theme^="40c3"] .ci-now .ci-event-title { font-family: var(--ci-font-head); font-weight: 400; font-size: 1.8rem; line-height: 1.05; letter-spacing: 0.02em; color: var(--ci-accent-text); }
+[data-theme^="40c3"] .ci-now .ci-event-speakers { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+[data-theme^="40c3"] .ci-progress .progress { background: transparent; box-shadow: inset 0 0 0 0.08rem var(--ci-accent); height: 0.55rem; }
+
+[data-theme^="40c3"] .ci-row .ci-event-title { font-family: var(--ci-font-head); font-weight: 400; font-size: 1.8rem; line-height: 1.05; letter-spacing: 0.02em; }
+[data-theme^="40c3"] .ci-row-running .ci-event-title { color: var(--ci-accent-text); }
+[data-theme^="40c3"] .ci-badge { font-family: var(--ci-font-head); font-weight: 400; font-size: 1.3rem; line-height: 1.2; }
+[data-theme^="40c3"] .ci-toast { font-family: var(--ci-font-head); font-size: 1.6rem; }
+[data-theme^="40c3"] .ci-text-heading { text-transform: uppercase; }

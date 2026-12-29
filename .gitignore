@@ -1,0 +1,3 @@
+# configurations of single screens, next to the config.json that is checked in
+/config.local.json
+/config.*.local.json

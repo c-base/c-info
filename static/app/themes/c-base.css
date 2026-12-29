@@ -1,0 +1,46 @@
+/* Themes "c-base", "c-base-amber" and "c-base-lime": what the screen needs
+   beyond c-base-bootstrap.
+
+   The blue theme is the default of app.css. The colour variants themselves
+   come from c-base-bootstrap (css/c-base-amber.css, css/c-base-lime.css) and
+   apply while <html data-cbase-theme="…"> is set; here only the variables of
+   app.css follow them. */
+
+[data-theme^="c-base"] body { background-color: #000; }
+[data-theme^="c-base"] .ci-logo { background-image: url("../img/c-base-logo.png"); }
+
+/* The darkened station image as a fixed layer behind the screen. */
+[data-theme^="c-base"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
+              url("../../c-base-bootstrap/img/bg.jpg") center center / cover no-repeat;
+}
+
+/* ---- amber: amber on black, scanlines, headings in Orbitron ---- */
+:root[data-cbase-theme="amber"] {
+  --ci-accent: #ff8800;
+  --ci-bright: #ffcc66;
+  --ci-text: #ff9c2b;
+  --ci-muted: #b36a1a;
+  --ci-line: rgba(255, 102, 0, 0.45);
+  --ci-font-head: "Orbitron", var(--cbase-font);
+}
+/* scanlines and a dark edge instead of the station image */
+[data-cbase-theme="amber"] body::before {
+  background:
+    radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.8) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 136, 0, 0.04) 2px, rgba(255, 136, 0, 0.04) 4px),
+    #000;
+}
+/* the scanlines are already in the layer behind */
+[data-cbase-theme="amber"] body { background-image: none; }
+/* Orbitron runs wide: the name of a room has to fit its column */
+[data-cbase-theme="amber"] .ci-room-name { font-size: 1.2rem; }
+
+/* ---- lime: the blue theme with a green accent ---- */
+:root[data-cbase-theme="lime"] {
+  --ci-accent: #00ff00;
+}

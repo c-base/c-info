@@ -1,0 +1,36 @@
+{
+  "title": "c-info",
+  "locale": "de",
+  "theme": "c-base",
+  "sources": {
+    "fahrplan": {
+      "type": "schedule",
+      "label": "Fahrplan 40C3",
+      "url": "https://api.events.ccc.de/congress/2026/schedule.json",
+      "refresh": 300
+    }
+  },
+  "pages": [
+    {
+      "title": "Fahrplan",
+      "source": "fahrplan",
+      "view": "rooms",
+      "rooms": ["access", "distribute", "fork", "inspect", "modify"],
+      "duration": 25
+    },
+    {
+      "title": "Als Nächstes",
+      "source": "fahrplan",
+      "view": "upcoming",
+      "rooms": ["access", "distribute", "fork", "inspect", "modify"],
+      "duration": 20
+    },
+    {
+      "title": "c-base",
+      "source": "fahrplan",
+      "view": "upcoming",
+      "rooms": ["c-tage", "c-base workshops"],
+      "duration": 15
+    }
+  ]
+}
