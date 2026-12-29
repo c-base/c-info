@@ -1,22 +1,22 @@
 # c-info
 
-Ein Info-Screen für den Browser: Er blättert durch Seiten, jede Seite zeigt
-eine Datenquelle in einer Ansicht. Datenquellen, Seiten und Theme stehen in
-`config.json`. Es gibt keinen Build-Schritt und kein Backend, nur statische
-Dateien.
+An info screen for the browser: it cycles through pages, and each page shows
+one data source in one view. Data sources, pages and theme are set in
+`config.json`. There is no build step and no backend, only static files.
 
-## Starten
+## Running it
 
 ```sh
-git submodule update --init      # das Theme c-base-bootstrap
-python3 -m http.server 8000      # oder jeder andere Webserver auf dieses Verzeichnis
+git submodule update --init      # the c-base-bootstrap theme
+python3 -m http.server 8000      # or any other web server on this directory
 ```
 
-Dann <http://localhost:8000/> öffnen, für einen Bildschirm im Vollbild
-(`F11` oder `chromium --kiosk http://…`). Direkt als Datei (`file://`) läuft
-es nicht, weil der Browser dann weder die Module noch die Konfiguration lädt.
+Then open <http://localhost:8000/>, in full screen for a real screen (`F11`
+or `chromium --kiosk http://…`). It does not run straight from a file
+(`file://`), because the browser then loads neither the modules nor the
+configuration.
 
-## Konfiguration
+## Configuration
 
 `config.json`:
 
@@ -40,119 +40,117 @@ es nicht, weil der Browser dann weder die Module noch die Konfiguration lädt.
 }
 ```
 
-| Schlüssel | Bedeutung |
+| Key | Meaning |
 | --- | --- |
-| `title` | Titel des Browserfensters und Überschrift von Seiten ohne eigenen `title` |
-| `locale` | Sprache der Beschriftung und der Zeitangaben: `de` oder `en` (`en-GB` für 24 Stunden) |
-| `timezone` | Zeitzone aller Zeitangaben, z. B. `Europe/Berlin`. Ohne Angabe läuft die Uhr in der Zeitzone des Browsers, und die Zeiten eines Fahrplans stehen in dessen eigener. |
-| `theme` | Theme, mit dem der Bildschirm startet, siehe unten |
-| `themes` | optional: Auswahl und Reihenfolge der Themes für die Taste `t` |
-| `duration` | Sekunden pro Seite, wenn die Seite nichts anderes sagt (sonst 20) |
-| `sources` | die Datenquellen, jede unter einem frei gewählten Namen |
-| `pages` | die Seiten in der Reihenfolge, in der sie gezeigt werden |
+| `title` | title of the browser window, and heading of pages without a `title` of their own |
+| `locale` | language of the labels and times: `de` or `en` (`en-GB` for the 24-hour clock) |
+| `timezone` | time zone of all times, e.g. `Europe/Berlin`. Without it the clock runs in the time zone of the browser, and the times of a schedule are shown in the schedule's own. |
+| `theme` | the theme the screen starts with, see below |
+| `themes` | optional: which themes the `t` key steps through, and in which order |
+| `duration` | seconds per page unless the page says otherwise (default 20) |
+| `sources` | the data sources, each under a name of your choice |
+| `pages` | the pages, in the order they are shown |
 
-Jede Datenquelle hat einen `type`, optional ein `label` (steht unten links)
-und `refresh` (Sekunden zwischen zwei Abrufen, mindestens 30). Jede Seite
-nennt ihre `source`, optional `view`, `title`, `duration` und
-`"enabled": false` zum Abschalten; alles Weitere sind Optionen der Ansicht.
+Every data source has a `type`, optionally a `label` (shown at the bottom
+left) and `refresh` (seconds between two loads, at least 30). Every page names
+its `source`, optionally `view`, `title`, `duration` and `"enabled": false` to
+switch it off; everything else is an option of the view.
 
-Eine Seite, die gerade nichts zu zeigen hat (kein Programm mehr in diesen
-Räumen), wird übersprungen. Ist eine Datenquelle nicht erreichbar, bleibt der
-letzte Stand stehen, und unten links steht „keine Verbindung“.
+A page that has nothing to show right now (no more events in these rooms) is
+skipped. If a data source cannot be reached, the last data stays on the
+screen, and the bottom left says that there is no connection.
 
-### Datenquelle `schedule`
+### Data source `schedule`
 
-Ein Programm im
-[schedule.json-Format des c3voc](https://c3voc.de/schedule/), wie es der Hub
-des CCC, pretalx und frab ausgeben. Für den 40C3:
-`https://api.events.ccc.de/congress/2026/schedule.json` – das ist der Export
-hinter <https://fahrplan.events.ccc.de/congress/2026/fahrplan/> und enthält
-neben den fünf Sälen auch die Bühnen und Räume der Assemblies.
+A programme in the
+[schedule.json format of the c3voc](https://c3voc.de/schedule/), as the CCC
+event hub, pretalx and frab export it. For the 40C3:
+`https://api.events.ccc.de/congress/2026/schedule.json` – this is the export
+behind <https://fahrplan.events.ccc.de/congress/2026/fahrplan/>, and besides
+the five halls it contains the stages and rooms of the assemblies.
 
-| Ansicht | zeigt | Optionen |
+| View | shows | Options |
 | --- | --- | --- |
-| `rooms` | eine Spalte je Raum: was jetzt läuft und was danach kommt | `rooms`: Namen der Räume in der gewünschten Reihenfolge (ohne Angabe die ersten fünf) |
-| `upcoming` | eine Liste über mehrere Räume: Laufendes, dann das Nächste | `rooms`: nur diese Räume (ohne Angabe alle), `limit`: höchstens so viele Einträge, `"running": false`: Laufendes weglassen |
+| `rooms` | one column per room: what runs now and what comes after | `rooms`: names of the rooms in the order wanted (default: the first five) |
+| `upcoming` | one list over several rooms: running events, then the next ones | `rooms`: only these rooms (default: all), `limit`: at most this many entries, `"running": false`: leave out what has already started |
 
-Die Namen der Räume müssen so geschrieben sein wie im Fahrplan
+The names of the rooms have to be written as in the schedule
 (`"c-base workshops"`, `"c-tage"`).
 
-### Datenquelle `text`
+### Data source `text`
 
-Ein fester Text, etwa ein Hinweis:
+A fixed text, such as an announcement:
 
 ```json
-"hinweis": { "type": "text", "heading": "Willkommen", "text": ["Erste Zeile", "Zweite Zeile"] }
+"notice": { "type": "text", "heading": "Welcome", "text": ["First line", "Second line"] }
 ```
 
-Mit `"url": "hinweis.txt"` statt `text` kommt der Text aus einer Datei und
-lässt sich ändern, ohne die Konfiguration anzufassen (`refresh` setzen, damit
-der Bildschirm die Änderung bemerkt).
+With `"url": "notice.txt"` instead of `text` the text comes from a file and
+can be changed without touching the configuration (set `refresh` so that the
+screen notices the change).
 
-### Eine neue Art von Datenquelle
+### Adding a kind of data source
 
-Ein Modul in `static/app/sources/` nach dem Muster von `text.js` schreiben
-und in `sources/index.js` eintragen; dort steht auch, was ein Typ mitbringen
-muss (`load` holt die Daten, jede Ansicht in `views` baut daraus eine Seite).
-Der Browser ruft die Daten selbst ab: Ein fremder Server muss das mit
-CORS-Kopfzeilen erlauben, sonst braucht es einen Proxy auf dem eigenen Server.
+Write a module in `static/app/sources/` along the lines of `text.js` and enter
+it in `sources/index.js`; that file also says what a type has to provide
+(`load` fetches the data, each view in `views` builds a page from it). The
+browser fetches the data itself: a foreign server has to allow that with CORS
+headers, otherwise it takes a proxy on your own server.
 
 ## Themes
 
-| Name | Aussehen |
+| Name | Look |
 | --- | --- |
-| `c-base` | [c-base-bootstrap](https://github.com/c-base/c-base-bootstrap) (Bootstrap 5, Zweig `bootstrap5`), blau, mit dem Stationsbild |
-| `c-base-amber` | dessen Farbvariante „amber“: Bernstein auf Schwarz, Scanlines, Überschriften in Orbitron |
-| `c-base-lime` | dessen Farbvariante „lime“: wie blau, mit grünem Akzent |
-| `40c3` | das Design des 40C3 „MODEL_CITIZENS“ nach dem Styleguide V1.4, dunkel |
-| `40c3-light` | dasselbe auf hellem Grund |
+| `c-base` | [c-base-bootstrap](https://github.com/c-base/c-base-bootstrap) (Bootstrap 5, branch `bootstrap5`), blue, with the picture of the station |
+| `c-base-amber` | its colour variant "amber": amber on black, scanlines, headings in Orbitron |
+| `c-base-lime` | its colour variant "lime": like blue, with a green accent |
+| `40c3` | the design of the 40C3, "MODEL_CITIZENS", after its styleguide V1.4, dark |
+| `40c3-light` | the same on a light ground |
 
-Welches Theme gilt, in dieser Reihenfolge: `?theme=…` in der Adresse, sonst
-das zuletzt mit der Taste `t` gewählte (der Browser merkt es sich), sonst
-`theme` aus der Konfiguration.
+Which theme applies, in this order: `?theme=…` in the address, otherwise the
+one last chosen with the `t` key (the browser remembers it), otherwise `theme`
+from the configuration.
 
-Das Theme c-base-bootstrap ist ein Git-Submodul unter
-`static/c-base-bootstrap/`, wie in c-logistics. Die Dateien des 40C3 liegen
-unter `static/40c3/` (Herkunft und Lizenzen in `README.txt` dort).
+The c-base-bootstrap theme is a git submodule at `static/c-base-bootstrap/`.
+The files of the 40C3 are in `static/40c3/` (origin and licences in the
+`README.txt` there).
 
-Ein eigenes Theme: `static/app/themes/<name>.css` anlegen, das unter
-`[data-theme="<name>"]` die Variablen `--ci-*` aus `static/app/app.css`
-setzt, die Datei in `index.html` einbinden und das Theme in
-`static/app/themes.js` eintragen.
+A theme of your own: create `static/app/themes/<name>.css` that sets the
+`--ci-*` variables of `static/app/app.css` under `[data-theme="<name>"]`,
+link the file in `index.html` and enter the theme in `static/app/themes.js`.
 
-## Adresse und Tasten
+## Address and keys
 
-Für mehrere Bildschirme mit einer Installation:
+For several screens from one installation:
 
-| Parameter | Wirkung |
+| Parameter | Effect |
 | --- | --- |
-| `?config=halle.json` | eine andere Konfiguration |
-| `?theme=40c3` | dieses Theme |
-| `?page=2` | nur diese Seite, ohne Blättern |
-| `?now=2026-12-28T14:00` | so tun, als wäre es dann – zum Ausprobieren außerhalb der Veranstaltung |
+| `?config=hall.json` | another configuration |
+| `?theme=40c3` | this theme |
+| `?page=2` | only this page, no cycling |
+| `?now=2026-12-28T14:00` | pretend it is this time – for trying things out outside the event |
 
-| Taste | Wirkung |
+| Key | Effect |
 | --- | --- |
-| `→` / Leertaste, `←` | nächste, vorige Seite |
-| `p` | Blättern anhalten und fortsetzen |
-| `t` | nächstes Theme |
-| `r` | Daten sofort neu laden |
+| `→` / space, `←` | next, previous page |
+| `p` | pause and resume the cycling |
+| `t` | next theme |
+| `r` | reload the data now |
 
-## Aufbau
+## Layout of the project
 
 ```
-index.html               Gerüst: Kopf mit Uhr, Seite, Fuß
-config.json              Datenquellen, Seiten, Theme
-static/app/app.js        Konfiguration laden, Daten abrufen, blättern
-static/app/sources/      eine Datei je Art von Datenquelle, mit ihren Ansichten
-static/app/themes.js     die Liste der Themes
-static/app/app.css       Layout; alles Themenabhängige als Variable --ci-*
-static/app/themes/       je Theme, was es an Variablen und Regeln ändert
-static/c-base-bootstrap/ Submodul
-static/40c3/             Schriften, Logos und Grafiken des 40C3
+index.html               frame: header with the clock, page, footer
+config.json              data sources, pages, theme
+static/app/app.js        load the configuration, fetch the data, turn the pages
+static/app/sources/      one file per kind of data source, with its views
+static/app/themes.js     the list of themes
+static/app/app.css       layout; everything a theme may change is a --ci-* variable
+static/app/themes/       per theme, the variables and rules it changes
+static/c-base-bootstrap/ submodule
+static/40c3/             fonts, logos and graphics of the 40C3
 ```
 
-Die Größen hängen an der Bildschirmgröße (1 rem folgt Breite und Höhe), das
-Layout ist also auf einem Monitor und auf einem 4K-Fernseher dasselbe. Was
-nicht auf die Seite passt, fällt am Ende weg; ein Bildschirm kann nicht
-scrollen.
+All sizes follow the size of the screen (1 rem follows its width and height),
+so the layout is the same on a monitor and on a 4K television. What does not
+fit on the page is dropped from the end; a screen cannot scroll.
